@@ -1,0 +1,16 @@
+version: 2
+sources:
+  - name: raw
+    schema: "{{ env_var('BQ_RAW_DATASET', 'dairy_raw') if target.type == 'bigquery' else 'raw' }}"
+    tables:
+      - name: sensor_events
+        description: Validated, append-only hourly sensor readings. One row per event ID.
+        columns:
+          - name: event_id
+            data_tests: [unique, not_null]
+          - name: cow_id
+            data_tests: [not_null]
+          - name: farm_id
+            data_tests: [not_null]
+          - name: event_ts
+            data_tests: [not_null]

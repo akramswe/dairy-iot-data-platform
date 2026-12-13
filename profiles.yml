@@ -1,0 +1,18 @@
+dairy_iot:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', 'data/dairy.duckdb') }}"
+      schema: analytics
+      threads: 2
+      settings:
+        TimeZone: UTC
+    bigquery:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT', 'unset-project') }}"
+      dataset: "{{ env_var('BQ_ANALYTICS_DATASET', 'dairy_analytics') }}"
+      location: "{{ env_var('BQ_LOCATION', 'EU') }}"
+      threads: 2
+      priority: interactive

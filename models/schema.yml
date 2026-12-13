@@ -1,0 +1,32 @@
+version: 2
+models:
+  - name: stg_sensor_events
+    description: Clean event-level readings with the UTC event date.
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: event_date
+        data_tests: [not_null]
+  - name: dim_cows
+    description: Observed farm-cow pairs and their first and last observed dates.
+    columns:
+      - name: cow_id
+        data_tests: [not_null]
+      - name: farm_id
+        data_tests: [not_null]
+  - name: fct_cow_daily
+    description: One row per farm, cow and UTC day. Review flags are synthetic demo rules.
+    columns:
+      - name: event_date
+        data_tests: [not_null]
+      - name: reading_count
+        data_tests: [not_null]
+      - name: review_flag
+        data_tests: [not_null]
+  - name: fct_farm_daily
+    description: Farm-level summary of observed cows, reading coverage and review flags.
+    columns:
+      - name: event_date
+        data_tests: [not_null]
+      - name: observed_cows
+        data_tests: [not_null]

@@ -1,0 +1,13 @@
+name: dairy_iot
+version: '1.0.0'
+config-version: 2
+profile: dairy_iot
+model-paths: [models]
+test-paths: [dbt_tests]
+clean-targets: [target, dbt_packages]
+models:
+  dairy_iot:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table
